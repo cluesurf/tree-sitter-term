@@ -1,0 +1,224 @@
+==================
+Numbers and booleans
+==================
+
+save dec, 42
+save neg, -1
+save flt, 3.14
+save sep, 1_000
+save hex, 0xFF
+save bin, 0b1010
+save oct, 0o755
+save uni, 0u03bb
+save ok, true
+save bad, false
+
+---
+
+(source_file
+  (save_statement
+    target: (identifier)
+    value: (inline_expression
+      (number_literal)))
+  (save_statement
+    target: (identifier)
+    value: (inline_expression
+      (number_literal)))
+  (save_statement
+    target: (identifier)
+    value: (inline_expression
+      (number_literal)))
+  (save_statement
+    target: (identifier)
+    value: (inline_expression
+      (number_literal)))
+  (save_statement
+    target: (identifier)
+    value: (inline_expression
+      (number_literal)))
+  (save_statement
+    target: (identifier)
+    value: (inline_expression
+      (number_literal)))
+  (save_statement
+    target: (identifier)
+    value: (inline_expression
+      (number_literal)))
+  (save_statement
+    target: (identifier)
+    value: (inline_expression
+      (rune_literal)))
+  (save_statement
+    target: (identifier)
+    value: (inline_expression
+      (boolean_literal)))
+  (save_statement
+    target: (identifier)
+    value: (inline_expression
+      (boolean_literal))))
+
+==================
+Text literals with interpolation, escapes, and hash symbols
+==================
+
+# Line comment above statement
+host line, 'B{born-text}/S{survive-text}'
+host ansi, '\e[2J\e[H'
+host hash-row, '{row}#'
+host json, '{"a":1}'
+host esc, '\u(03bb) \x(1234) \0\a\b\t\n\v\f\r\\\'\"\[\]\(\)\{\}'
+
+---
+
+(source_file
+  (comment)
+  (host_statement
+    name: (identifier)
+    value: (inline_expression
+      (text_literal
+        (text_content)
+        (interpolation
+          (inline_expression
+            (identifier)))
+        (text_content)
+        (interpolation
+          (inline_expression
+            (identifier))))))
+  (host_statement
+    name: (identifier)
+    value: (inline_expression
+      (text_literal
+        (escape_sequence)
+        (text_content)
+        (escape_sequence)
+        (text_content))))
+  (host_statement
+    name: (identifier)
+    value: (inline_expression
+      (text_literal
+        (interpolation
+          (inline_expression
+            (identifier)))
+        (text_content))))
+  (host_statement
+    name: (identifier)
+    value: (inline_expression
+      (text_literal
+        (text_content)
+        (text_content))))
+  (host_statement
+    name: (identifier)
+    value: (inline_expression
+      (text_literal
+        (escape_sequence)
+        (text_content)
+        (escape_sequence)
+        (text_content)
+        (escape_sequence)
+        (escape_sequence)
+        (escape_sequence)
+        (escape_sequence)
+        (escape_sequence)
+        (escape_sequence)
+        (escape_sequence)
+        (escape_sequence)
+        (escape_sequence)
+        (escape_sequence)
+        (escape_sequence)
+        (escape_sequence)
+        (escape_sequence)
+        (escape_sequence)
+        (escape_sequence)
+        (escape_sequence)
+        (escape_sequence)))))
+
+==================
+Indented text and role text blocks
+==================
+
+save prose
+  text
+    Hello World
+
+    What is the status?
+
+    - foo
+    - bar
+
+save greeting
+  role text
+    Hello {name}
+    Welcome to <project>
+
+---
+
+(source_file
+  (save_statement
+    target: (identifier)
+    body: (block
+      (grammar_literal
+        name: (identifier)
+        body: (grammar_body))))
+  (save_statement
+    target: (identifier)
+    body: (block
+      (grammar_literal
+        name: (identifier)
+        body: (grammar_body
+          (interpolation
+            (inline_expression
+              (identifier))))))))
+
+==================
+Nested calls and slash paths
+==================
+
+host half, divide(subtract(value, modulo(value, 2)), 2)
+host count, grid/cells/length
+host alive, compute-stats(after-four)/alive
+self/add-point(x, y)
+
+---
+
+(source_file
+  (host_statement
+    name: (identifier)
+    value: (inline_expression
+      (call_expression
+        function: (identifier)
+        arguments: (argument_list
+          (call_expression
+            function: (identifier)
+            arguments: (argument_list
+              (identifier)
+              (call_expression
+                function: (identifier)
+                arguments: (argument_list
+                  (identifier)
+                  (number_literal)))))
+          (number_literal)))))
+  (host_statement
+    name: (identifier)
+    value: (inline_expression
+      (path_expression
+        object: (path_expression
+          object: (identifier)
+          property: (identifier))
+        property: (identifier))))
+  (host_statement
+    name: (identifier)
+    value: (inline_expression
+      (path_expression
+        object: (call_expression
+          function: (identifier)
+          arguments: (argument_list
+            (identifier)))
+        property: (identifier))))
+  (statement
+    head: (call_expression
+      function: (path_expression
+        object: (identifier)
+        property: (identifier))
+      arguments: (argument_list
+        (identifier)
+        (identifier)))))

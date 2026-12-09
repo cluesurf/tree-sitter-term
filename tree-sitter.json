@@ -1,0 +1,45 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "term",
+      "camelcase": "Term",
+      "title": "Term",
+      "scope": "source.term",
+      "file-types": [
+        "term",
+        "tree"
+      ],
+      "highlights": "queries/highlights.scm",
+      "indents": "queries/indents.scm",
+      "locals": "queries/locals.scm",
+      "folds": "queries/folds.scm",
+      "injections": "queries/injections.scm",
+      "tags": "queries/tags.scm",
+      "injection-regex": "^(term|tree)$"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "Apache-2.0",
+    "description": "Tree-sitter grammar for the Term (.term and .tree) programming language",
+    "authors": [
+      {
+        "name": "ClueSurf",
+        "email": "desk@term.surf",
+        "url": "https://term.surf"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/cluesurf/tree-sitter-term"
+    }
+  },
+  "bindings": {
+    "c": true,
+    "go": false,
+    "node": false,
+    "python": false,
+    "rust": true,
+    "swift": false
+  }
+}

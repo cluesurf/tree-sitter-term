@@ -1,0 +1,6 @@
+name = "Term"
+grammar = "term"
+path_suffixes = ["term", "tree"]
+line_comments = ["# "]
+tab_size = 2
+hard_tabs = false

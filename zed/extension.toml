@@ -1,0 +1,11 @@
+id = "term"
+name = "Term"
+description = "Term (.term and .tree) language support for Zed"
+version = "0.1.0"
+schema_version = 1
+authors = ["ClueSurf <desk@term.surf>"]
+repository = "https://github.com/cluesurf/tree-sitter-term"
+
+[grammars.term]
+repository = "https://github.com/cluesurf/tree-sitter-term"
+rev = "make"
