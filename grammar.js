@@ -196,6 +196,8 @@ module.exports = grammar({
     [$._soft_keyword, $.grammar_literal, $._inline_text_literal],
     [$._soft_keyword, $.grammar_literal, $._grammar_block_statement, $._inline_text_literal],
     [$._soft_keyword, $.grammar_literal, $._grammar_block_statement, $._role_inline_text_statement],
+    [$._soft_keyword, $._role_code_paren_literal],
+    [$._soft_keyword, $._role_code_paren_literal, $._grammar_block_statement],
     [$._grammar_block_statement, $.statement],
     [$._role_inline_text_statement, $.statement],
     [$._inline_text_statement, $.statement],
@@ -740,6 +742,7 @@ module.exports = grammar({
 
     _expr_atom: $ => choice(
       $.grammar_literal,
+      alias($._role_code_paren_literal, $.grammar_literal),
       $.math_literal,
       $.text_literal,
       $.rune_literal,
@@ -959,15 +962,16 @@ module.exports = grammar({
         optional(field('body', alias($._paren_double_body, $.grammar_body))),
         alias($._paren_close, ')'),
       ),
-      seq(
-        'role',
-        field('name', alias('code', $.identifier)),
-        token.immediate('('),
-        $._paren_enter,
-        optional(field('body', alias($._paren_verbatim_body, $.grammar_body))),
-        alias($._paren_close, ')'),
-      ),
     )),
+
+    _role_code_paren_literal: $ => seq(
+      'role',
+      field('name', alias('code', $.identifier)),
+      token.immediate('('),
+      $._paren_enter,
+      optional(field('body', alias($._paren_verbatim_body, $.grammar_body))),
+      alias($._paren_close, ')'),
+    ),
 
     _paren_verbatim_body: $ => repeat1($._paren_verbatim_content),
 

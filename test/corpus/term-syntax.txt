@@ -11,7 +11,7 @@ task read-entry
   take table, like registry
     loan true
   like maybe, like number
-  back table/items
+  back table.items
 
 ---
 
@@ -44,7 +44,7 @@ task read-entry
         (like_clause
           type: (identifier)))
       (back_statement
-        (path_expression
+        (member_expression
           object: (identifier)
           property: (identifier))))))
 
